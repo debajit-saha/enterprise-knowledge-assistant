@@ -1,0 +1,20 @@
+question,faithfulness,answer_relevancy,context_precision,context_recall,answer_correctness
+How many days of annual leave do full-time employees receive per calendar year?,0.667,1.0,1.0,1.0,0.597
+How is annual leave calculated for a new employee who joins during the year?,0.667,0.922,1.0,1.0,0.451
+Where should employees submit annual leave requests?,0.667,0.955,1.0,1.0,0.822
+What should employees do before making non-refundable travel arrangements?,1.0,0.829,1.0,1.0,0.684
+What factors should managers consider when reviewing leave requests?,1.0,1.0,1.0,1.0,0.849
+What should an employee do if the leave balance shown in the portal appears incorrect?,1.0,0.989,1.0,1.0,0.661
+What are the working-hour and availability expectations for eligible remote employees?,1.0,0.854,1.0,1.0,0.975
+"Which devices, networks, and applications should employees use to access confidential company information remotely?",1.0,0.826,1.0,1.0,0.969
+What security practices should employees follow when working remotely?,1.0,0.985,1.0,1.0,0.871
+Who should employees contact with questions about health insurance coverage?,1.0,1.0,1.0,1.0,0.793
+Does submitting a health insurance claim guarantee reimbursement?,1.0,1.0,1.0,1.0,0.971
+Which documents should employees retain when making an insurance claim?,1.0,0.995,1.0,1.0,0.883
+What types of activities can be included in an employee's learning and development plan?,1.0,0.985,1.0,1.0,0.827
+What precautions should employees take before using public tools while applying new skills?,1.0,1.0,1.0,1.0,0.86
+What approvals and procedures are required before booking business travel?,0.714,0.846,0.833,1.0,0.666
+What information should an employee include in an expense claim?,0.8,1.0,1.0,1.0,0.962
+"Who should employees contact about reimbursement eligibility, spending limits, or missing receipts?",1.0,0.997,1.0,1.0,0.965
+What should employees retain after business travel?,0.667,1.0,1.0,1.0,0.944
+What are the main stages in the travel and expense approval workflow shown in the handbook?,0.857,0.9,1.0,1.0,0.623

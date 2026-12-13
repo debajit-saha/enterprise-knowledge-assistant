@@ -1,0 +1,24 @@
+# API and application
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+aiohttp
+
+# Azure AI and retrieval
+openai
+azure-identity
+azure-core
+azure-search-documents
+azure-ai-projects>=2.11.0
+
+# Existing observability / RAG integration
+langchain-openai
+
+# RAG evaluation
+ragas==0.4.4
+
+# Testing
+pytest
+httpx

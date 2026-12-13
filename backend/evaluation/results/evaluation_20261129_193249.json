@@ -1,0 +1,546 @@
+{
+  "total_test_cases": 19,
+  "successful_evaluations": 19,
+  "failed_or_skipped": 0,
+  "average_scores": {
+    "faithfulness": 0.886,
+    "answer_relevancy": 0.925,
+    "context_precision": 0.991,
+    "context_recall": 1.0,
+    "answer_correctness": 0.81
+  },
+  "results": [
+    {
+      "question": "How many days of annual leave do full-time employees receive per calendar year?",
+      "reference": "Full-time employees receive 20 days of annual leave per calendar year.",
+      "answer": "Full-time employees receive 20 days of annual leave per calendar year. \n\n(Source: employee_handbook.pdf, Page 1, Chunk 1)",
+      "contexts": [
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "Visual appendix • Page 1\nSample Employee Handbook — Visual Examples\nIllustrative screenshots and diagrams added for multimodal RAG practice. These visuals are mockups, not actual company\nsystems or official policy documents.\nFigure 1. Leave portal\nMockup of an employee leave portal showing an annual leave balance and a request action.\nFigure 2. Remote work\nIllustration of a remote-work setup and team meeting using communication tools.",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document"
+      ],
+      "scores": {
+        "faithfulness": 0.667,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.597
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2692.35,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2332.92,
+        "response_latency_ms": 2332.92,
+        "input_tokens": 599,
+        "output_tokens": 30,
+        "total_tokens": 629,
+        "total_rag_latency_ms": 5025.36
+      }
+    },
+    {
+      "question": "How is annual leave calculated for a new employee who joins during the year?",
+      "reference": "A new employee receives a prorated annual leave allowance based on their start date.",
+      "answer": "For new employees who join during the year, annual leave is calculated on a prorated basis based on their start date. (Source: employee_handbook.pdf, Page 1, Chunk 1)",
+      "contexts": [
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "Visual appendix • Page 1\nSample Employee Handbook — Visual Examples\nIllustrative screenshots and diagrams added for multimodal RAG practice. These visuals are mockups, not actual company\nsystems or official policy documents.\nFigure 1. Leave portal\nMockup of an employee leave portal showing an annual leave balance and a request action.\nFigure 2. Remote work\nIllustration of a remote-work setup and team meeting using communication tools.",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document"
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.989,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.8
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2357.36,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2206.86,
+        "response_latency_ms": 2206.86,
+        "input_tokens": 599,
+        "output_tokens": 40,
+        "total_tokens": 639,
+        "total_rag_latency_ms": 4564.33
+      }
+    },
+    {
+      "question": "Where should employees submit annual leave requests?",
+      "reference": "Employees should submit annual leave requests through the company leave portal.",
+      "answer": "Employees should submit annual leave requests through the company leave portal. [Source 1: employee_handbook.pdf, Page 1, Chunk 1]",
+      "contexts": [
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "Visual appendix • Page 1\nSample Employee Handbook — Visual Examples\nIllustrative screenshots and diagrams added for multimodal RAG practice. These visuals are mockups, not actual company\nsystems or official policy documents.\nFigure 1. Leave portal\nMockup of an employee leave portal showing an annual leave balance and a request action.\nFigure 2. Remote work\nIllustration of a remote-work setup and team meeting using communication tools.",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document"
+      ],
+      "scores": {
+        "faithfulness": 0.667,
+        "answer_relevancy": 0.955,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.822
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2530.99,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2290.83,
+        "response_latency_ms": 2290.83,
+        "input_tokens": 592,
+        "output_tokens": 30,
+        "total_tokens": 622,
+        "total_rag_latency_ms": 4821.93
+      }
+    },
+    {
+      "question": "What should employees do before making non-refundable travel arrangements?",
+      "reference": "Employees should obtain manager approval before making non-refundable travel arrangements.",
+      "answer": "Employees should submit leave requests through the company leave portal and obtain manager approval before making non-refundable travel arrangements. \n\n(Source: employee_handbook.pdf, Page 1, Chunk 1)",
+      "contexts": [
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance.",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document"
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.829,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.56
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2686.85,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2204.99,
+        "response_latency_ms": 2204.99,
+        "input_tokens": 637,
+        "output_tokens": 37,
+        "total_tokens": 674,
+        "total_rag_latency_ms": 4891.92
+      }
+    },
+    {
+      "question": "What factors should managers consider when reviewing leave requests?",
+      "reference": "Managers should consider team coverage, business needs, and previously approved leave, and should review requests promptly.",
+      "answer": "Managers should consider team coverage, business needs, and previously approved leave when reviewing leave requests. \n\n(Source: employee_handbook.pdf, Page 1, Chunk 1)",
+      "contexts": [
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document",
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th"
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.979,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.855
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2659.39,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2211.93,
+        "response_latency_ms": 2211.93,
+        "input_tokens": 672,
+        "output_tokens": 34,
+        "total_tokens": 706,
+        "total_rag_latency_ms": 4871.38
+      }
+    },
+    {
+      "question": "What should an employee do if the leave balance shown in the portal appears incorrect?",
+      "reference": "The employee should contact Human Resources and provide the relevant dates.",
+      "answer": "If the leave balance shown in the portal appears incorrect, the employee should contact Human Resources with the relevant dates. \n\n(Source: employee_handbook.pdf, Page 1, Chunk 1)",
+      "contexts": [
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "Visual appendix • Page 1\nSample Employee Handbook — Visual Examples\nIllustrative screenshots and diagrams added for multimodal RAG practice. These visuals are mockups, not actual company\nsystems or official policy documents.\nFigure 1. Leave portal\nMockup of an employee leave portal showing an annual leave balance and a request action.\nFigure 2. Remote work\nIllustration of a remote-work setup and team meeting using communication tools.",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document"
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.662
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2416.77,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2345.68,
+        "response_latency_ms": 2345.68,
+        "input_tokens": 600,
+        "output_tokens": 38,
+        "total_tokens": 638,
+        "total_rag_latency_ms": 4762.54
+      }
+    },
+    {
+      "question": "What are the working-hour and availability expectations for eligible remote employees?",
+      "reference": "Eligible remote employees should follow their team's agreed working hours and remain reachable through approved communication tools.",
+      "answer": "Eligible remote employees are expected to follow their team's agreed working hours and remain reachable through approved communication tools. (Source: employee_handbook.pdf, Page 1, Chunk 2)",
+      "contexts": [
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th",
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance."
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.854,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.977
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2497.97,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2370.88,
+        "response_latency_ms": 2370.88,
+        "input_tokens": 638,
+        "output_tokens": 36,
+        "total_tokens": 674,
+        "total_rag_latency_ms": 4868.96
+      }
+    },
+    {
+      "question": "Which devices, networks, and applications should employees use to access confidential company information remotely?",
+      "reference": "Employees must access confidential company information only through approved devices, networks, and applications.",
+      "answer": "Employees should access confidential company information only through approved devices, networks, and applications. (Source: employee_handbook.pdf, Page 1, Chunk 2)",
+      "contexts": [
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th",
+        "Visual appendix • Page 1\nSample Employee Handbook — Visual Examples\nIllustrative screenshots and diagrams added for multimodal RAG practice. These visuals are mockups, not actual company\nsystems or official policy documents.\nFigure 1. Leave portal\nMockup of an employee leave portal showing an annual leave balance and a request action.\nFigure 2. Remote work\nIllustration of a remote-work setup and team meeting using communication tools.",
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid"
+      ],
+      "scores": {
+        "faithfulness": 0.75,
+        "answer_relevancy": 0.73,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.975
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2962.51,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2315.24,
+        "response_latency_ms": 2315.24,
+        "input_tokens": 600,
+        "output_tokens": 32,
+        "total_tokens": 632,
+        "total_rag_latency_ms": 5277.88
+      }
+    },
+    {
+      "question": "What security practices should employees follow when working remotely?",
+      "reference": "Employees should lock their screens when away from their devices, report suspected security incidents promptly, and avoid downloading sensitive documents to personal devices or sharing them through unapproved file-sharing services.",
+      "answer": "When working remotely, employees should follow these security practices:\n\n1. Access confidential company information only through approved devices, networks, and applications.\n2. Lock their screens when away from their devices.\n3. Report suspected security incidents promptly.\n4. Avoid downloading sensitive documents to personal devices.\n5. Do not share sensitive documents through unapproved file-sharing services.\n\n(Source: employee_handbook.pdf, Page 1, Chunk 2)",
+      "contexts": [
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th",
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance."
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.866
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2685.9,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2729.42,
+        "response_latency_ms": 2729.42,
+        "input_tokens": 635,
+        "output_tokens": 85,
+        "total_tokens": 720,
+        "total_rag_latency_ms": 5415.4
+      }
+    },
+    {
+      "question": "Who should employees contact with questions about health insurance coverage?",
+      "reference": "Employees should review the official plan documents and contact the benefits team or insurer with questions about coverage.",
+      "answer": "Employees should contact the benefits team or the insurer with questions about health insurance coverage. [Source 1: employee_handbook.pdf, Page 1, Chunk 3]",
+      "contexts": [
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document",
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th",
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid"
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.791
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 3020.81,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2440.32,
+        "response_latency_ms": 2440.32,
+        "input_tokens": 673,
+        "output_tokens": 34,
+        "total_tokens": 707,
+        "total_rag_latency_ms": 5461.21
+      }
+    },
+    {
+      "question": "Does submitting a health insurance claim guarantee reimbursement?",
+      "reference": "No. Submitting a claim does not guarantee reimbursement. The insurer assesses claims according to the policy terms.",
+      "answer": "No, submitting a health insurance claim does not guarantee reimbursement. The insurer assesses claims according to the policy terms. (Source 1: employee_handbook.pdf, Page 1, Chunk 3)",
+      "contexts": [
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document",
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th",
+        "Visual appendix • Page 2\nFigure 3. Health insurance\nIllustration of health insurance documentation and claim-related materials.\nFigure 4. Learning portal\nMockup of a learning portal with recommended courses.\nFigure 5. Travel approval workflow\nDiagram illustrating travel request, manager approval, booking, expense claim, and finance review."
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.97
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2847.2,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2335.03,
+        "response_latency_ms": 2335.03,
+        "input_tokens": 563,
+        "output_tokens": 40,
+        "total_tokens": 603,
+        "total_rag_latency_ms": 5182.34
+      }
+    },
+    {
+      "question": "Which documents should employees retain when making an insurance claim?",
+      "reference": "Employees should retain relevant invoices, prescriptions, discharge summaries, and any other documents requested by the insurer.",
+      "answer": "Employees should retain relevant invoices, prescriptions, discharge summaries, and other documents requested by the insurer when making an insurance claim. (Source 1, Page 1, Chunk 3)",
+      "contexts": [
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document",
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th",
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance."
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.995,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.973
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2714.13,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2191.4,
+        "response_latency_ms": 2191.4,
+        "input_tokens": 628,
+        "output_tokens": 37,
+        "total_tokens": 665,
+        "total_rag_latency_ms": 4905.63
+      }
+    },
+    {
+      "question": "What types of activities can be included in an employee's learning and development plan?",
+      "reference": "Learning activities may include technical courses, workshops, mentoring, certifications, and project-based practice. The learning plan should align with the employee's role and career goals.",
+      "answer": "An employee's learning and development plan can include activities such as technical courses, workshops, mentoring, certifications, and project-based practice. These activities should align with the employee's role and career goals. (Source: employee_handbook.pdf, Page 1, Chunk 3)",
+      "contexts": [
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document",
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "ar development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal documents to public tools without\nauthorization."
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.985,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.97
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 3313.92,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2350.47,
+        "response_latency_ms": 2350.47,
+        "input_tokens": 552,
+        "output_tokens": 55,
+        "total_tokens": 607,
+        "total_rag_latency_ms": 5664.47
+      }
+    },
+    {
+      "question": "What precautions should employees take before using public tools while applying new skills?",
+      "reference": "Employees must not upload confidential source code, credentials, customer data, or internal documents to public tools without authorization.",
+      "answer": "Employees should not upload confidential source code, credentials, customer data, or internal documents to public tools without authorization. They should use approved repositories and development environments when applying new skills. \n\n(Source: employee_handbook.pdf, Page 1, Chunk 4)",
+      "contexts": [
+        "ar development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal documents to public tools without\nauthorization.",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document",
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th"
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.55,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.816
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2754.57,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 1931.28,
+        "response_latency_ms": 1931.28,
+        "input_tokens": 541,
+        "output_tokens": 51,
+        "total_tokens": 592,
+        "total_rag_latency_ms": 4685.92
+      }
+    },
+    {
+      "question": "What approvals and procedures are required before booking business travel?",
+      "reference": "Business travel should be approved before bookings are made. Employees must follow the company's travel and expense policy and use approved booking channels where required.",
+      "answer": "Before booking business travel, employees must obtain approval and follow the company's travel and expense policy. They are required to use approved booking channels (if applicable) and retain itemized receipts. Additionally, the travel request must go through a workflow that includes manager approval, as illustrated in the travel approval workflow diagram. \n\n(Source: employee_handbook.pdf, Page 2, Chunk 1; Page 4, Chunk 1)",
+      "contexts": [
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance.",
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "Visual appendix • Page 2\nFigure 3. Health insurance\nIllustration of health insurance documentation and claim-related materials.\nFigure 4. Learning portal\nMockup of a learning portal with recommended courses.\nFigure 5. Travel approval workflow\nDiagram illustrating travel request, manager approval, booking, expense claim, and finance review."
+      ],
+      "scores": {
+        "faithfulness": 0.429,
+        "answer_relevancy": 0.808,
+        "context_precision": 0.833,
+        "context_recall": 1.0,
+        "answer_correctness": 0.657
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2934.6,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2501.6,
+        "response_latency_ms": 2501.6,
+        "input_tokens": 537,
+        "output_tokens": 84,
+        "total_tokens": 621,
+        "total_rag_latency_ms": 5436.27
+      }
+    },
+    {
+      "question": "What information should an employee include in an expense claim?",
+      "reference": "An expense claim should identify the business purpose, date, amount, and applicable project or cost center.",
+      "answer": "An employee should include the following information in an expense claim:  \n- The business purpose of the expense  \n- The date of the expense  \n- The amount of the expense  \n- The applicable project or cost center  \n\n(Source: employee_handbook.pdf, Page 2, Chunk 1)",
+      "contexts": [
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance.",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document",
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th"
+      ],
+      "scores": {
+        "faithfulness": 0.8,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.881
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 2875.82,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2234.47,
+        "response_latency_ms": 2234.47,
+        "input_tokens": 628,
+        "output_tokens": 58,
+        "total_tokens": 686,
+        "total_rag_latency_ms": 5110.39
+      }
+    },
+    {
+      "question": "Who should employees contact about reimbursement eligibility, spending limits, or missing receipts?",
+      "reference": "Employees should direct questions about reimbursement eligibility, spending limits, or missing receipts to the finance team.",
+      "answer": "Employees should contact the finance team regarding reimbursement eligibility, spending limits, or missing receipts. \n\n(Source: employee_handbook.pdf, Page 2, Chunk 1)",
+      "contexts": [
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance.",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document",
+        "e relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confidential company information must be accessed\nonly through approved devices, networks, and applications. Employees should lock their screens when\naway from their devices and report suspected security incidents promptly.\nRemote work arrangements may vary by role, location, and team requirements. Employees should consult\ntheir manager for the current schedule and expectations. Sensitive documents should not be downloaded\nto personal devices or shared through unapproved file-sharing services.\n3. Health and Insurance Benefits\nEligible employees may enroll in the health insurance plan offered by the company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact th"
+      ],
+      "scores": {
+        "faithfulness": 1.0,
+        "answer_relevancy": 0.997,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.965
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 4302.91,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 1934.49,
+        "response_latency_ms": 1934.49,
+        "input_tokens": 632,
+        "output_tokens": 33,
+        "total_tokens": 665,
+        "total_rag_latency_ms": 6237.46
+      }
+    },
+    {
+      "question": "What should employees retain after business travel?",
+      "reference": "Employees should retain itemized receipts.",
+      "answer": "Employees should retain itemized receipts after business travel. (Source: employee_handbook.pdf, Page 2, Chunk 1)",
+      "contexts": [
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance.",
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid",
+        "company. Coverage, exclusions,\ndependent eligibility, and claim procedures are described in the official plan documents. Employees\nshould review these documents before seeking treatment and contact the benefits team or insurer for\nquestions about coverage.\nFor a claim, retain relevant invoices, prescriptions, discharge summaries, and other documents requested\nby the insurer. Submitting a claim does not guarantee reimbursement; the insurer assesses claims\naccording to the policy terms.\n4. Learning and Development\nEmployees are encouraged to maintain an individual learning plan aligned with their role and career goals.\nLearning activities may include technical courses, workshops, mentoring, certifications, and project-based\npractice. Discuss training priorities with your manager during regular development conversations.\nWhen applying new skills, use approved repositories and development environments. Do not upload\nconfidential source code, credentials, customer data, or internal document"
+      ],
+      "scores": {
+        "faithfulness": 0.667,
+        "answer_relevancy": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.567
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 3116.43,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2135.5,
+        "response_latency_ms": 2135.5,
+        "input_tokens": 634,
+        "output_tokens": 26,
+        "total_tokens": 660,
+        "total_rag_latency_ms": 5252.03
+      }
+    },
+    {
+      "question": "What are the main stages in the travel and expense approval workflow shown in the handbook?",
+      "reference": "The workflow shows five stages: submit a travel request with the business purpose and dates, obtain manager approval, book travel using approved booking channels, submit an expense claim with itemized receipts, and have Finance review the claim.",
+      "answer": "The main stages in the travel and expense approval workflow, as illustrated in the handbook, are: \n\n1. Travel request submission.\n2. Manager approval.\n3. Booking.\n4. Expense claim submission.\n5. Finance review.\n\n(Source: employee_handbook.pdf, Page 4, Chunk 1)",
+      "contexts": [
+        "Visual appendix • Page 2\nFigure 3. Health insurance\nIllustration of health insurance documentation and claim-related materials.\nFigure 4. Learning portal\nMockup of a learning portal with recommended courses.\nFigure 5. Travel approval workflow\nDiagram illustrating travel request, manager approval, booking, expense claim, and finance review.",
+        "5. Business Travel and Expenses\nBusiness travel should be approved before bookings are made. Employees must follow the company's\ntravel and expense policy, use approved booking channels where required, and retain itemized receipts.\nExpense claims should identify the business purpose, date, amount, and applicable project or cost center.\nQuestions about reimbursement eligibility, spending limits, or missing receipts should be directed to the\nfinance team. Employees should never include passwords, authentication tokens, or unnecessary\npersonal information in expense descriptions.\nNote: This is fictional sample content created for software-learning exercises. It is not an actual employer policy and should\nnot be used as legal or HR guidance.",
+        "Sample Employee Handbook\nTraining document for practicing PDF text extraction, chunking, embeddings, and semantic search.\n1. Annual Leave Policy\nFull-time employees receive 20 days of annual leave per calendar year. New employees receive a\nprorated allowance based on their start date. Employees should submit leave requests through the\ncompany leave portal and obtain manager approval before making non-refundable travel arrangements.\nUnused annual leave is handled according to the applicable company policy and local employment rules.\nManagers should review leave requests promptly and consider team coverage, business needs, and\npreviously approved leave. Employees can check their remaining balance in the leave portal. If the\ndisplayed balance appears incorrect, contact Human Resources with the relevant dates.\n2. Remote Work Guidelines\nEmployees who are eligible for remote work should follow their team's agreed working hours and remain\nreachable through approved communication tools. Confid"
+      ],
+      "scores": {
+        "faithfulness": 0.857,
+        "answer_relevancy": 0.9,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "answer_correctness": 0.68
+      },
+      "rag_metrics": {
+        "retrieval_latency_ms": 3008.44,
+        "retrieved_count": 3,
+        "query_rewrite_latency_ms": 0,
+        "answer_generation_latency_ms": 2339.31,
+        "response_latency_ms": 2339.31,
+        "input_tokens": 543,
+        "output_tokens": 61,
+        "total_tokens": 604,
+        "total_rag_latency_ms": 5347.86
+      }
+    }
+  ]
+}

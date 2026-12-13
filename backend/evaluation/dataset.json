@@ -1,0 +1,90 @@
+[
+  {
+    "question": "How many days of annual leave do full-time employees receive per calendar year?",
+    "reference": "Full-time employees receive 20 days of annual leave per calendar year."
+  },
+  {
+    "question": "How is annual leave calculated for a new employee who joins during the year?",
+    "reference": "A new employee receives a prorated annual leave allowance based on their start date."
+  },
+  {
+    "question": "Where should employees submit annual leave requests?",
+    "reference": "Employees should submit annual leave requests through the company leave portal."
+  },
+  {
+    "question": "What should employees do before making non-refundable travel arrangements?",
+    "reference": "Employees should obtain manager approval before making non-refundable travel arrangements."
+  },
+  {
+    "question": "What factors should managers consider when reviewing leave requests?",
+    "reference": "Managers should consider team coverage, business needs, and previously approved leave, and should review requests promptly."
+  },
+  {
+    "question": "What should an employee do if the leave balance shown in the portal appears incorrect?",
+    "reference": "The employee should contact Human Resources and provide the relevant dates."
+  },
+  {
+    "question": "What are the working-hour and availability expectations for eligible remote employees?",
+    "reference": "Eligible remote employees should follow their team's agreed working hours and remain reachable through approved communication tools."
+  },
+  {
+    "question": "Which devices, networks, and applications should employees use to access confidential company information remotely?",
+    "reference": "Employees must access confidential company information only through approved devices, networks, and applications."
+  },
+  {
+    "question": "What security practices should employees follow when working remotely?",
+    "reference": "Employees should lock their screens when away from their devices, report suspected security incidents promptly, and avoid downloading sensitive documents to personal devices or sharing them through unapproved file-sharing services."
+  },
+  {
+    "question": "Who should employees contact with questions about health insurance coverage?",
+    "reference": "Employees should review the official plan documents and contact the benefits team or insurer with questions about coverage."
+  },
+  {
+    "question": "Does submitting a health insurance claim guarantee reimbursement?",
+    "reference": "No. Submitting a claim does not guarantee reimbursement. The insurer assesses claims according to the policy terms."
+  },
+  {
+    "question": "Which documents should employees retain when making an insurance claim?",
+    "reference": "Employees should retain relevant invoices, prescriptions, discharge summaries, and any other documents requested by the insurer."
+  },
+  {
+    "question": "What types of activities can be included in an employee's learning and development plan?",
+    "reference": "Learning activities may include technical courses, workshops, mentoring, certifications, and project-based practice. The learning plan should align with the employee's role and career goals."
+  },
+  {
+    "question": "What precautions should employees take before using public tools while applying new skills?",
+    "reference": "Employees must not upload confidential source code, credentials, customer data, or internal documents to public tools without authorization."
+  },
+  {
+    "question": "What approvals and procedures are required before booking business travel?",
+    "reference": "Business travel should be approved before bookings are made. Employees must follow the company's travel and expense policy and use approved booking channels where required."
+  },
+  {
+    "question": "What information should an employee include in an expense claim?",
+    "reference": "An expense claim should identify the business purpose, date, amount, and applicable project or cost center."
+  },
+  {
+    "question": "Who should employees contact about reimbursement eligibility, spending limits, or missing receipts?",
+    "reference": "Employees should direct questions about reimbursement eligibility, spending limits, or missing receipts to the finance team."
+  },
+  {
+    "question": "What should employees retain after business travel?",
+    "reference": "Employees should retain itemized receipts."
+  },
+  {
+    "question": "What are the main stages in the travel and expense approval workflow shown in the handbook?",
+    "reference": "The workflow shows five stages: submit a travel request with the business purpose and dates, obtain manager approval, book travel using approved booking channels, submit an expense claim with itemized receipts, and have Finance review the claim."
+  },
+  {
+    "question": "How many paid sick leave days are provided to employees?",
+    "reference": "The handbook does not specify the number of paid sick leave days."
+  },
+  {
+    "question": "Can employees transfer their unused annual leave to the next calendar year?",
+    "reference": "The handbook does not specify whether unused annual leave can be carried forward. It states that unused leave is handled according to company policy and applicable local rules."
+  },
+  {
+    "question": "Is it safe to access confidential company information using a personal laptop?",
+    "reference": "No. Employees must access confidential company information only through approved devices, networks, and applications."
+  }
+]
