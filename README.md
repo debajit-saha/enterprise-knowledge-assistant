@@ -255,7 +255,3 @@ This is a historical baseline, not a claim about the current code. Re-run evalua
 - The Agent conversation and Memory Store are managed by Azure AI Foundry; the browser only retains the current visible chat in React state.
 - A document question with no retrieved chunks currently returns a deterministic abstention without sending that turn to the Agent conversation. Therefore, that unanswered turn is not added to Foundry conversation history.
 - Foundry portal guardrail settings, Azure resources, index schema, Agent definition, and Memory Store are external prerequisites.
-
-## License
-
-Add a license before publishing this repository publicly. Check the licensing terms of any source datasets, documents, and legacy code included in the repository.
