@@ -8,7 +8,7 @@ A portfolio project demonstrating an enterprise-style knowledge assistant built 
 
 - **Hybrid retrieval:** Azure AI Search combines keyword/semantic search with vector retrieval.
 - **Query rewriting:** Follow-up questions can be rewritten into standalone search queries using recent conversation context.
-- **Intent routing:** Questions are classified as `DOCUMENT`, `MEMORY`, or `MIXED`.
+- **Intent routing:** Questions are classified as `DOCUMENT`, `MEMORY`, `MIXED`, or `GENERAL`. A `GENERAL` question such as "What is a vector embedding?" does not require company documents or personal information.
 - **Agent responses:** Azure AI Foundry Agent generates answers using retrieved enterprise context and its configured Memory Search capability.
 - **Conversation continuity:** The browser sends a Foundry `conversation_id`; FastAPI retrieves recent messages from Foundry for intent classification and query rewriting.
 - **Cross-conversation memory:** The Agent uses a stable memory user identifier (`x-memory-user-id`) to retrieve user memories across conversations.
@@ -22,13 +22,12 @@ A portfolio project demonstrating an enterprise-style knowledge assistant built 
 flowchart TD
     UI[React + TypeScript] --> API[FastAPI /api/v1/chat]
     API --> INPUT[Application input guardrails]
-    INPUT --> INTENT[Intent classification]
-    INTENT --> HISTORY[Foundry conversation history]
-    HISTORY --> REWRITE[Query rewriting]
+    INPUT --> HISTORY[Foundry conversation history]
+    HISTORY --> ROUTE{Intent}
+    ROUTE -->|DOCUMENT or MIXED| REWRITE[Query rewriting]
     REWRITE --> SEARCH[Azure AI Search]
-    INTENT --> ROUTE{Intent}
     SEARCH --> CONTEXT[Retrieved document context]
-    ROUTE --> AGENT[Azure AI Foundry Agent]
+    ROUTE -->|MEMORY or GENERAL| AGENT[Azure AI Foundry Agent]
     CONTEXT --> AGENT
     AGENT <--> MEMORY[Foundry Memory Search / Memory Store]
     AGENT --> OUTPUT[Application output guardrails]
@@ -43,9 +42,9 @@ flowchart TD
 2. FastAPI validates the question with application-level guardrails.
 3. If no conversation ID is supplied, the backend creates a Foundry conversation.
 4. FastAPI retrieves recent user/assistant messages from that Foundry conversation.
-5. The intent classifier selects `DOCUMENT`, `MEMORY`, or `MIXED`.
-6. For `DOCUMENT` and `MIXED`, the query rewriter and Azure AI Search retrieve relevant chunks.
-7. The Foundry Agent receives the current question and retrieved context. Its Memory Search capability can retrieve relevant user memories using the configured memory user ID.
+5. The intent classifier selects `DOCUMENT`, `MEMORY`, `MIXED`, or `GENERAL`.
+6. Only `DOCUMENT` and `MIXED` go through query rewriting and Azure AI Search. `MEMORY` and `GENERAL` skip both steps.
+7. The Foundry Agent answers `DOCUMENT` questions from retrieved passages, `MEMORY` questions from relevant personal memories, and `MIXED` questions using both. If a `DOCUMENT` search returns no passages, the backend reports that it found no relevant information instead of calling the Agent. For `GENERAL`, the Agent answers from general or technical knowledge and is instructed not to use personal memory unless the user explicitly asks for personalized advice.
 8. FastAPI checks the generated answer before returning it to React.
 
 **Identifiers have different jobs:**
