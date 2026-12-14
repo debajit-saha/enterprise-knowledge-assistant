@@ -77,21 +77,23 @@ class AzureSearchService:
         results = await self.search_client.search(**search_kwargs)
 
         chunks: list[dict[str, Any]] = []
-        async for rank, result in enumerate_async(results):
-            chunks.append(
-                {
-                    "rank": rank,
-                    "id": result.get("id"),
-                    "file_name": result.get("file_name"),
-                    "page_number": result.get("page_number"),
-                    "chunk_number": result.get("chunk_number"),
-                    "content": result.get(
-                        self.settings.azure_search_content_field
-                    ),
-                    "search_score": result.get("@search.score"),
-                    "semantic_score": result.get("@search.reranker_score"),
-                }
-            )
+        index = 0
+
+        async for result in results:
+            index += 1
+
+            chunks.append({
+                "rank": index,
+                "id": result.get("id"),
+                "file_name": result.get("file_name"),
+                "page_number": result.get("page_number"),
+                "chunk_number": result.get("chunk_number"),
+                "content": result.get(
+                    self.settings.azure_search_content_field
+                ),
+                "search_score": result.get("@search.score"),
+                "semantic_score": result.get("@search.reranker_score"),
+            })
 
         search_latency_ms = round(
             (time.perf_counter() - search_started) * 1000, 2
@@ -132,11 +134,3 @@ class AzureSearchService:
     async def close(self) -> None:
         await self.search_client.close()
         await self.openai_client.close()
-
-
-async def enumerate_async(async_iterable):
-    """Async equivalent of enumerate for Azure's async search result pager."""
-    index = 0
-    async for item in async_iterable:
-        index += 1
-        yield index, item
