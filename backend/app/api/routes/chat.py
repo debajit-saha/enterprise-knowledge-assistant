@@ -1,13 +1,16 @@
+
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException
-from openai import APIError, APITimeoutError, RateLimitError
-from azure.core.exceptions import AzureError
 
-from app.api.dependencies import get_rag_service
+from app.api.auth import get_current_user
+from app.api.dependencies import (
+    get_rag_service,
+    get_conversation_store,
+)
 from app.models.chat import ChatRequest, ChatResponse
 from app.services.rag import RAGService
-from app.guardrails.input_validator import GuardrailViolation
+from app.services.conversation_store import ConversationStore
 
 logger = logging.getLogger(__name__)
 
@@ -17,47 +20,44 @@ router = APIRouter(prefix="/api/v1", tags=["Chat"])
 @router.post("/chat", response_model=ChatResponse)
 async def chat(
     body: ChatRequest,
+    current_user: dict = Depends(get_current_user),
     rag_service: RAGService = Depends(get_rag_service),
+    conversation_store: ConversationStore = Depends(get_conversation_store),
 ) -> ChatResponse:
-    try:
-        result = await rag_service.ask(
-            question=body.question,
+
+    user_id = current_user["user_id"]
+
+    # Scenario 1: Existing conversation
+    if body.conversation_id:
+        is_owner = await conversation_store.verify_ownership(
+            user_id=user_id,
             conversation_id=body.conversation_id,
         )
 
-        return ChatResponse(**result)
+        if not is_owner:
+            raise HTTPException(
+                status_code=403,
+                detail="You do not have access to this conversation.",
+            )
 
-    except GuardrailViolation as exc:
-        logger.warning("Application guardrail blocked a request: %s", exc)
-        raise HTTPException(
-            status_code=400,
-            detail=str(exc),
+    # Scenario 2: New conversation or existing owned conversation
+    result = await rag_service.ask(
+        question=body.question,
+        conversation_id=body.conversation_id,
+        user_id=user_id,
+    )
+
+    # Save ownership for newly created conversations
+    if not body.conversation_id:
+        await conversation_store.create_conversation(
+            user_id=user_id,
+            conversation_id=result["conversation_id"],
         )
 
-    except APITimeoutError:
-        logger.exception("Azure AI request timed out")
-        raise HTTPException(
-            status_code=504,
-            detail="The Azure AI service timed out.",
+    else:
+        await conversation_store.update_activity(
+            user_id=user_id,
+            conversation_id=body.conversation_id,
         )
 
-    except RateLimitError:
-        logger.exception("Azure AI rate limit exceeded")
-        raise HTTPException(
-            status_code=429,
-            detail="The Azure AI service rate limit was exceeded.",
-        )
-
-    except (APIError, AzureError):
-        logger.exception("Azure service request failed")
-        raise HTTPException(
-            status_code=502,
-            detail="An Azure service request failed.",
-        )
-
-    except Exception:
-        logger.exception("Unexpected RAG request failure")
-        raise HTTPException(
-            status_code=500,
-            detail="An unexpected error occurred.",
-        )
+    return ChatResponse(**result)

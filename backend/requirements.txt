@@ -22,3 +22,8 @@ ragas==0.4.4
 # Testing
 pytest
 httpx
+
+#Authentication
+PyJWT[crypto]
+
+azure-data-tables

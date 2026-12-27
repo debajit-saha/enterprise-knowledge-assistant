@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { ArrowUp, Bot, FileText, Plus, Sparkles } from 'lucide-react'
 import type { ChatMessage, ChatResponse } from './types/chat'
+import Login from "./components/Login";
+import { useMsal } from "@azure/msal-react";
+import { InteractionRequiredAuthError } from "@azure/msal-browser";
+import { apiRequest } from "./authConfig";
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
 const suggestions = [
@@ -125,6 +129,8 @@ export default function App() {
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const bottomRef = useRef<HTMLDivElement>(null)
 
+  const { instance, accounts } = useMsal();
+  const account = accounts[0];
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({
@@ -142,39 +148,84 @@ export default function App() {
     setLoading(true)
 
     try {
-      const response = await fetch(`${API_BASE_URL}/api/v1/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          question: cleanQuestion,
-          conversation_id: conversationId,
-        }),
-      })
-
-      if (!response.ok) {
-        let message = `Request failed (${response.status})`
-        try {
-          const body = await response.json()
-
-          if (body.detail) message = body.detail
-        } catch { /* Keep the HTTP status message. */ }
-        throw new Error(message)
+      if (!account) {
+        setError("Please sign in with Microsoft before sending a message.");
+        return;
       }
 
-      const result = await response.json() as ChatResponse
+      try {
+        // Step 1: Obtain an access token for the backend API.
+        let accessToken: string;
 
-      // Save the Foundry conversation ID for subsequent questions.
-      setConversationId(result.conversation_id)
+        try {
+          const tokenResponse = await instance.acquireTokenSilent({
+            ...apiRequest,
+            account,
+          });
 
-      setMessages(current => [
-        ...current,
-        {
-          id: crypto.randomUUID(),
-          role: 'assistant',
-          content: result.answer,
-          result,
-        },
-      ])
+          accessToken = tokenResponse.accessToken;
+        } catch (error) {
+          if (error instanceof InteractionRequiredAuthError) {
+            // Redirect to Microsoft if interactive authentication is required.
+            await instance.acquireTokenRedirect({
+              ...apiRequest,
+              account,
+            });
+            return;
+          }
+
+          throw error;
+        }
+
+        // Step 2: Call FastAPI with the access token.
+        const response = await fetch(`${API_BASE_URL}/api/v1/chat`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${accessToken}`,
+          },
+          body: JSON.stringify({
+            question: cleanQuestion,
+            conversation_id: conversationId,
+          }),
+        });
+
+        if (!response.ok) {
+          let message = `Request failed (${response.status})`;
+
+          try {
+            const body = await response.json();
+            if (body.detail) message = body.detail;
+          } catch {
+            // Keep the HTTP status message.
+          }
+
+          throw new Error(message);
+        }
+
+        const result = await response.json() as ChatResponse;
+
+        setConversationId(result.conversation_id);
+
+        setMessages(current => [
+          ...current,
+          {
+            id: crypto.randomUUID(),
+            role: "assistant",
+            content: result.answer,
+            result,
+          },
+        ]);
+      } catch (err) {
+        const message = err instanceof Error
+          ? err.message
+          : "Unable to reach the API.";
+
+        setError(message);
+      } finally {
+        setLoading(false);
+        inputRef.current?.focus();
+      }
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Unable to reach the API.'
       setError(message)
@@ -201,6 +252,7 @@ export default function App() {
       <header className="header">
         <div className="brand"><span className="brand-icon"><Bot size={19} /></span><div><strong>Knowledge Assistant</strong><small>Ask questions about your documents</small></div></div>
         <button className="new-chat" onClick={newChat} disabled={loading}><Plus size={16} /> New chat</button>
+        <Login />
       </header>
 
       <section className="conversation">

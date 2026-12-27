@@ -1,23 +1,32 @@
+
 import asyncio
-import os
+import logging
 import time
 from typing import Any
-from dotenv import load_dotenv
 
 from azure.ai.projects import AIProjectClient
 from azure.identity import DefaultAzureCredential
 
-load_dotenv()
+from app.core.config import get_settings
+
+logger = logging.getLogger(__name__)
 
 
 class FoundryConversationService:
-    def __init__(self):
-        agent_endpoint = os.getenv("AZURE_FOUNDRY_AGENT_PROJECT_ENDPOINT")
-        agent_name = os.getenv("AZURE_FOUNDRY_AGENT_NAME")
+
+    def __init__(self) -> None:
+        settings = get_settings()
+
+        agent_endpoint = settings.azure_foundry_agent_project_endpoint
+        agent_name = settings.azure_foundry_agent_name
 
         if not agent_endpoint or not agent_name:
-            raise ValueError("Foundry Agent configuration is missing")
+            raise ValueError(
+                "Foundry Agent configuration is missing"
+            )
 
+        # Local: Azure CLI / developer credentials.
+        # Azure: App Service Managed Identity.
         self.credential = DefaultAzureCredential()
 
         self.project = AIProjectClient(
@@ -30,10 +39,13 @@ class FoundryConversationService:
             agent_name=agent_name
         )
 
+        logger.info("Foundry Conversation Service initialized")
+
     async def create_conversation(self) -> str:
         conversation = await asyncio.to_thread(
             self.openai.conversations.create
         )
+
         return conversation.id
 
     async def get_history(
@@ -71,14 +83,15 @@ class FoundryConversationService:
 
             message_text = "\n".join(content).strip()
 
-            # Extract the original question from our augmented Agent prompt.
             marker = "Latest user question:"
 
             if role == "user":
                 if marker not in message_text:
                     continue
 
-                message_text = message_text.split(marker, 1)[1].strip()
+                message_text = message_text.split(
+                    marker, 1
+                )[1].strip()
 
             if message_text:
                 messages.append({
@@ -86,7 +99,6 @@ class FoundryConversationService:
                     "content": message_text,
                 })
 
-        # API returns newest first; reverse to chronological order.
         messages.reverse()
 
         return messages[-limit:]
@@ -104,17 +116,27 @@ class FoundryConversationService:
             self.openai.responses.create,
             conversation=conversation_id,
             input=message,
-            extra_headers={"x-memory-user-id": user_id},
+            extra_headers={
+                "x-memory-user-id": user_id
+            },
         )
 
         latency_ms = round(
-            (time.perf_counter() - started) * 1000, 2
+            (time.perf_counter() - started) * 1000,
+            2,
         )
 
         usage = getattr(response, "usage", None)
 
-        input_tokens = getattr(usage, "input_tokens", 0) if usage else 0
-        output_tokens = getattr(usage, "output_tokens", 0) if usage else 0
+        input_tokens = (
+            getattr(usage, "input_tokens", 0)
+            if usage else 0
+        )
+
+        output_tokens = (
+            getattr(usage, "output_tokens", 0)
+            if usage else 0
+        )
 
         return {
             "answer": response.output_text or "",
@@ -124,12 +146,13 @@ class FoundryConversationService:
                 "input_tokens": input_tokens,
                 "output_tokens": output_tokens,
                 "total_tokens": (
-                    getattr(usage, "total_tokens", 0) if usage else 0
+                    getattr(usage, "total_tokens", 0)
+                    if usage else 0
                 ),
             },
         }
 
-    def close(self):
+    def close(self) -> None:
         self.openai.close()
         self.project.close()
         self.credential.close()

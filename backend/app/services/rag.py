@@ -13,10 +13,6 @@ from app.guardrails.input_validator import (
 
 logger = logging.getLogger(__name__)
 
-# Development identity. Replace with the authenticated user ID later.
-DEFAULT_USER_ID = "local-dev-user-001"
-
-
 class RAGService:
     """Orchestrate intent routing, retrieval, Foundry Agent responses, and metrics."""
 
@@ -33,6 +29,7 @@ class RAGService:
     async def ask(
         self,
         question: str,
+        user_id: str,
         conversation_id: str | None = None,
     ) -> dict[str, Any]:
 
@@ -184,7 +181,7 @@ class RAGService:
             generation = await self.foundry_service.send_message(
                 conversation_id=conversation_id,
                 message=agent_message,
-                user_id=DEFAULT_USER_ID,
+                user_id=user_id
             )
 
             answer = validate_generated_answer(generation["answer"])

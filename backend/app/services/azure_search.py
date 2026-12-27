@@ -1,7 +1,7 @@
 import time
 from typing import Any
 
-from azure.core.credentials import AzureKeyCredential
+from azure.identity.aio import DefaultAzureCredential
 from azure.search.documents.aio import SearchClient
 from azure.search.documents.models import VectorizedQuery
 from openai import AsyncOpenAI
@@ -10,16 +10,21 @@ from app.core.config import Settings
 
 
 class AzureSearchService:
-    """Generate query embeddings and retrieve chunks from Azure AI Search."""
+    """Generate embeddings and retrieve chunks from Azure AI Search."""
 
     def __init__(self, settings: Settings) -> None:
         self.settings = settings
+
+        # Authenticate with Azure AI Search using Managed Identity.
+        self.credential = DefaultAzureCredential()
+
         self.search_client = SearchClient(
             endpoint=settings.azure_search_endpoint,
             index_name=settings.azure_search_index,
-            credential=AzureKeyCredential(settings.azure_search_admin_key),
+            credential=self.credential,
         )
-        # Your existing Foundry project uses the OpenAI-compatible /openai/v1 endpoint.
+
+        # Keep API-key authentication for embeddings initially.
         self.openai_client = AsyncOpenAI(
             api_key=settings.azure_openai_api_key,
             base_url=settings.azure_openai_endpoint,
@@ -30,15 +35,19 @@ class AzureSearchService:
             model=self.settings.azure_openai_embedding_deployment,
             input=text,
         )
+
         return response.data[0].embedding
 
     async def search_documents(self, question: str) -> dict[str, Any]:
         started = time.perf_counter()
 
         embedding_started = time.perf_counter()
+
         query_vector = await self.generate_embedding(question)
+
         embedding_latency_ms = round(
-            (time.perf_counter() - embedding_started) * 1000, 2
+            (time.perf_counter() - embedding_started) * 1000,
+            2,
         )
 
         vector_query = VectorizedQuery(
@@ -69,10 +78,15 @@ class AzureSearchService:
         # Preserve the original single-file filter when configured.
         # Escape apostrophes according to OData string literal rules.
         if self.settings.azure_search_file_filter:
-            safe_file_name = self.settings.azure_search_file_filter.replace(
-                "'", "''"
+            safe_file_name = (
+                self.settings.azure_search_file_filter.replace(
+                    "'", "''"
+                )
             )
-            search_kwargs["filter"] = f"file_name eq '{safe_file_name}'"
+
+            search_kwargs["filter"] = (
+                f"file_name eq '{safe_file_name}'"
+            )
 
         results = await self.search_client.search(**search_kwargs)
 
@@ -96,10 +110,13 @@ class AzureSearchService:
             })
 
         search_latency_ms = round(
-            (time.perf_counter() - search_started) * 1000, 2
+            (time.perf_counter() - search_started) * 1000,
+            2,
         )
+
         retrieval_latency_ms = round(
-            (time.perf_counter() - started) * 1000, 2
+            (time.perf_counter() - started) * 1000,
+            2,
         )
 
         search_scores = [
@@ -107,6 +124,7 @@ class AzureSearchService:
             for item in chunks
             if item["search_score"] is not None
         ]
+
         semantic_scores = [
             item["semantic_score"]
             for item in chunks
@@ -129,8 +147,12 @@ class AzureSearchService:
             "empty_results": not chunks,
         }
 
-        return {"chunks": chunks, "metrics": metrics}
+        return {
+            "chunks": chunks,
+            "metrics": metrics,
+        }
 
     async def close(self) -> None:
         await self.search_client.close()
         await self.openai_client.close()
+        await self.credential.close()

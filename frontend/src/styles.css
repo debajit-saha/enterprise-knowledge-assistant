@@ -28,3 +28,77 @@
   background: #fff3e0;
   color: #a65300;
 }
+
+
+/* Authentication buttons */
+
+.auth-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.auth-user {
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.auth-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.auth-button-primary {
+  background: #2563eb;
+  color: #fff;
+  border: 1px solid #2563eb;
+}
+
+.auth-button-primary:hover {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+}
+
+.auth-button-secondary {
+  background: #fff;
+  color: #444;
+  border: 1px solid #e5e7eb;
+}
+
+.auth-button-secondary:hover {
+  background: #f5f5f5;
+  border-color: #d1d5db;
+}
+
+.auth-button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .auth-actions {
+    gap: 6px;
+  }
+
+  .auth-user {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .auth-button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}
